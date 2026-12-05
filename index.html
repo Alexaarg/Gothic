@@ -716,24 +716,24 @@
                 // ENLACES DE LOS COMBOS, casilla por casilla (en orden): 1 a 12, luego 1_1, 2_1 y 3_1
                 const combosLinks = [
                     'https://i.ibb.co/7JZr3TbK/1.gif', // 1
-                    '', // 2
-                    '', // 3
-                    '', // 4
-                    '', // 5
-                    '', // 6
-                    '', // 7
-                    '', // 8
-                    '', // 9
-                    '', // 10
-                    '', // 11
-                    '', // 12
-                    '', // 13 (1_1)
-                    '', // 14 (2_1)
-                    ''  // 15 (3_1)
+                    'https://i.ibb.co/svwXGXxg/2.gif', // 2
+                    'https://i.ibb.co/60jJbvB1/3.gif', // 3
+                    'https://i.ibb.co/vvgzpqVS/4.gif', // 4
+                    'https://i.ibb.co/VYsqTZyw/5.gif', // 5
+                    'https://i.ibb.co/q3c0yMQN/6.gif', // 6
+                    'https://i.ibb.co/jkhvdS83/7.gif', // 7
+                    'https://i.ibb.co/pjzwWDyD/8.gif', // 8
+                    'https://i.ibb.co/xq427wHZ/9.gif', // 9
+                    'https://i.ibb.co/jPz61c22/10.gif', // 10
+                    'https://i.ibb.co/Rx2cfwq/11.gif', // 11
+                    'https://i.ibb.co/ymfnTP39/12.gif', // 12
+                    'https://i.ibb.co/2728gz2W/13.gif', // 13 (1_1)
+                    'https://i.ibb.co/vvPMzQSp/14.gif', // 14 (2_1)
+                    'https://i.ibb.co/7xFjVqhk/15.gif'  // 15 (3_1)
                 ];
                 copia.querySelectorAll('.card').forEach((card, i) => {
                     const etiqueta = card.querySelector('.label');
-                    if (etiqueta) etiqueta.textContent = 'COMBO - ' + (i + 1);
+                    if (etiqueta) etiqueta.textContent = 'C - ' + (i + 1);
                     const link = combosLinks[i];
                     if (link) {
                         card.querySelector('img').src = link;
