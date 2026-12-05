@@ -1,9 +1,15 @@
+
+     
+  
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Gothic - Gifs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --neon-blue: #e330db; /* Cor padrão E330DB */
@@ -230,6 +236,111 @@
         .modal-content { max-width: 80%; max-height: 80%; border: 2px solid var(--neon-blue); }
 
         .exclusive-footer { margin-top: auto; padding-top: 15px; text-align: center; font-size: 9px; font-weight: bold; text-transform: uppercase; background: linear-gradient(to right, #ffffff, var(--neon-blue), #ffffff, var(--neon-blue)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: moveGradient 3s linear infinite; }
+
+        /* ===== ESTILO GÓTICO · ROJO Y NEGRO · 3D METALIZADO ===== */
+        :root {
+            --neon-blue: #e01020;
+            --card-bg: rgba(10, 0, 2, 0.8);
+            --deep-blue-bar: rgba(40, 0, 6, 0.7);
+        }
+
+        body, #intro-screen {
+            background-image: linear-gradient(rgba(30, 0, 5, 0.80), rgba(0, 0, 0, 0.90)), url('https://i.imgur.com/9nGJI9w.gif');
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+        }
+
+        /* TEXTOS: sólidos y legibles (sin degradados animados) */
+        .perfil-header p, .nav-btn span, .info-card h3, .texto-animado, .track-name, .vol-label, .exclusive-footer, .copy-alert h3 {
+            background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor;
+        }
+        .perfil-header p { color: #fff; font-family: 'Cinzel', Georgia, serif; letter-spacing: 3px; text-shadow: 0 2px 3px #000, 0 0 10px rgba(255, 0, 30, 0.6); }
+        .nav-btn span { color: #fff; font-family: 'Cinzel', Georgia, serif; letter-spacing: 1px; text-shadow: 0 2px 2px #000; }
+        .info-card h3 { color: #ff5a5a; font-family: 'Cinzel', Georgia, serif; letter-spacing: 2px; text-shadow: 0 2px 2px #000, 0 0 8px rgba(255, 0, 30, 0.45); }
+        .info-card p { color: #f5f5f5; font-size: 16px; line-height: 1.6; text-shadow: 0 1px 2px #000; }
+        .texto-animado { color: #fff; text-shadow: 0 2px 3px #000, 0 0 12px rgba(255, 0, 30, 0.7); }
+        .track-name, .vol-label { color: #fff; text-shadow: 0 2px 2px #000; }
+        .exclusive-footer { color: #ff8a8a; font-size: 11px; text-shadow: 0 1px 2px #000; }
+        .copy-alert h3 { color: #ff5a5a; }
+
+        /* CABECERA: cromo negro con título rojo metalizado */
+        .perfil-header {
+            background: linear-gradient(180deg, #3b3b3b 0%, #141414 48%, #000 52%, #1a1a1a 100%);
+            border-bottom: 3px solid #b3000f;
+            box-shadow: 0 4px 0 #3a0006, 0 8px 20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .perfil-header h1 {
+            font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif; font-weight: 900; letter-spacing: 2px;
+            background: linear-gradient(180deg, #ffffff 0%, #ff8a8a 30%, #e0101f 52%, #6e000b 60%, #ff4040 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: none;
+            filter: drop-shadow(0 2px 0 #2a0004) drop-shadow(0 5px 6px rgba(0, 0, 0, 0.9));
+        }
+
+        /* MENÚ LATERAL */
+        .nav-container { background: rgba(0, 0, 0, 0.65); border-right: 3px solid #7a0010; box-shadow: 4px 0 14px rgba(0, 0, 0, 0.8); }
+        .nav-btn {
+            background: linear-gradient(180deg, #4a4a4a 0%, #1d1d1d 48%, #070707 52%, #222 100%);
+            border: 1px solid #9b0014; border-radius: 6px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 5px rgba(0, 0, 0, 0.6), 0 3px 0 #2a0004, 0 5px 10px rgba(0, 0, 0, 0.7);
+        }
+        .nav-btn:hover, .nav-btn.active, .btn-voltar {
+            background: linear-gradient(180deg, #e82a2a 0%, #c0101c 45%, #6e000b 52%, #b50d19 100%);
+            border-color: #ff4040;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -3px 5px rgba(0, 0, 0, 0.5), 0 3px 0 #4a0008, 0 0 18px rgba(255, 20, 40, 0.7);
+        }
+        .btn-voltar { border-radius: 6px; color: #fff; text-shadow: 0 2px 2px #000; }
+
+        /* TARJETAS */
+        .card, .info-card {
+            background: linear-gradient(160deg, rgba(40, 6, 10, 0.88), rgba(6, 6, 6, 0.92));
+            border: 1px solid #7a0010; border-radius: 6px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 14px rgba(0, 0, 0, 0.75);
+        }
+        .card:hover, .info-card:hover {
+            border-color: #ff3b3b;
+            background: linear-gradient(160deg, rgba(70, 8, 14, 0.92), rgba(10, 10, 10, 0.95));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 24px rgba(255, 20, 40, 0.65), 0 8px 18px rgba(0, 0, 0, 0.8);
+        }
+        .card .label { background: rgba(0, 0, 0, 0.8); color: #fff; font-size: 12px; }
+
+        /* TEXTO EN MOVIMIENTO Y REPRODUCTOR */
+        .marquee-container { background: linear-gradient(180deg, #2c2c2c 0%, #0c0c0c 50%, #000 52%, #161616 100%); border: 1px solid #7a0010; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 10px rgba(0, 0, 0, 0.7); }
+        .player-container { background: linear-gradient(160deg, rgba(40, 6, 10, 0.92), rgba(6, 6, 6, 0.95)); border: 2px solid #b3000f; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 22px rgba(255, 20, 40, 0.55), 0 8px 18px rgba(0, 0, 0, 0.8); }
+        .track-marquee { background: rgba(0, 0, 0, 0.7); border: 1px solid #5a000c; }
+        .modal-content { border: 2px solid #e01020; box-shadow: 0 0 30px rgba(255, 20, 40, 0.6); }
+
+        /* PANTALLA DE ENTRADA */
+        .moldura-flutuante { border: 4px solid #c8101c; box-shadow: inset 0 0 12px #000, 0 0 30px rgba(255, 0, 30, 0.7), 0 8px 0 #3a0006; }
+        .btn-entrar, .btn-xat {
+            background: linear-gradient(180deg, #ff5a5a 0%, #d4121e 40%, #7a0010 55%, #c20f1b 100%);
+            animation: none; border: 2px solid #3a0006; color: #fff; text-shadow: 0 2px 2px #000;
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -4px 6px rgba(0, 0, 0, 0.45), 0 6px 0 #4a0008, 0 10px 18px rgba(0, 0, 0, 0.7);
+        }
+        .btn-entrar:active, .btn-xat:active { transform: translateY(4px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -3px 5px rgba(0, 0, 0, 0.45), 0 2px 0 #4a0008, 0 4px 8px rgba(0, 0, 0, 0.7); }
+        .xat-submenu { background: rgba(0, 0, 0, 0.92); border: 1px solid #7a0010; }
+
+        /* NOMBRE / ID (My Married) */
+        .dato-fila { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; padding: 10px 12px; background: rgba(0, 0, 0, 0.55); border: 1px solid #5a000c; border-radius: 4px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); font-size: 16px; }
+        .dato-fila b { min-width: 78px; color: #ff5a5a; font-family: 'Cinzel', Georgia, serif; letter-spacing: 1px; text-shadow: 0 2px 2px #000; }
+        .dato-fila span { color: #fff; font-weight: bold; text-shadow: 0 1px 2px #000; word-break: break-all; }
+        .dato-link { color: #fff; font-weight: bold; text-decoration: underline; text-decoration-color: #e01020; text-underline-offset: 4px; text-shadow: 0 1px 2px #000; word-break: break-all; cursor: pointer; }
+        .dato-link:hover { color: #ff5a5a; }
+
+        /* MENSAJE ENTRE CORAZONES */
+        .mensaje-amor { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; gap: 6px; margin-top: 14px; padding: 10px 6px; background: linear-gradient(180deg, rgba(60, 0, 8, 0.75), rgba(0, 0, 0, 0.75)); border: 1px solid #7a0010; border-radius: 4px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+        .mensaje-texto { color: #fff; font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px; white-space: nowrap; text-align: center; text-shadow: 0 2px 3px #000, 0 0 10px rgba(255, 0, 30, 0.7); }
+        .corazon { color: #ff2a3a; font-size: 15px; flex-shrink: 0; text-shadow: 0 2px 2px #000, 0 0 10px rgba(255, 30, 50, 0.9); animation: latido 1.4s ease-in-out infinite; }
+        .corazon:nth-of-type(even) { animation-delay: 0.3s; }
+        @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+
+
+        /* ESTADO ONLINE */
+        .status-text { margin: -20px 0 24px; padding: 6px 16px; background: rgba(0, 0, 0, 0.75); border: 1px solid #7a0010; border-radius: 20px; color: #9e9e9e; font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-shadow: 0 1px 2px #000; }
+
+        #combos-pcback { margin-top: 0; }
+
+        /* HOROSCOPO */
+        .lista-horoscopo { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+        .lista-horoscopo li { padding: 12px 14px; background: linear-gradient(180deg, rgba(60, 0, 8, 0.6), rgba(0, 0, 0, 0.65)); border: 1px solid #5a000c; border-left: 4px solid #e01020; border-radius: 4px; color: #f5f5f5; font-size: 16px; line-height: 1.6; text-shadow: 0 1px 2px #000; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); }
     </style>
 </head>
 <body oncontextmenu="showAlert(); return false;">
@@ -246,21 +357,27 @@
         function irPara(url) { window.open(url, '_blank'); }
 
         async function updateStatus() {
+            const dot = document.getElementById('status-dot');
+            const txt = document.getElementById('status-text');
+            const poner = (color, texto) => {
+                if (dot) { dot.style.backgroundColor = color; dot.title = texto; }
+                if (txt) { txt.textContent = texto; txt.style.color = color; }
+            };
             try {
-                const res = await fetch('https://illuxat.com/api/online/Gothic');
+                const res = await fetch('https://illuxat.com/api/online/Gothic', { headers: { 'Accept': '*/*' }, cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
                 const json = await res.json();
-                const dot = document.getElementById('status-dot');
-                const isOnline = json.data?.status?.toLowerCase() === 'online';
-                
-                if (isOnline) {
-                    dot.style.backgroundColor = "#22c55e"; 
-                    dot.title = "En línea en xat";
-                } else {
-                    dot.style.backgroundColor = "#ef4444"; 
-                    dot.title = "Desconectado en xat";
-                }
+                const d = (json && json.data !== undefined) ? json.data : json;
+                let valor = d && (d.status !== undefined ? d.status : (d.online !== undefined ? d.online : d.state));
+                if (valor === undefined && json) { valor = json.status !== undefined ? json.status : json.online; }
+                const isOnline = valor === true || valor === 1 ||
+                    (typeof valor === 'string' && ['online', 'on', 'true', '1'].includes(valor.toLowerCase()));
+
+                if (isOnline) { poner('#22c55e', 'En línea en xat'); }
+                else { poner('#ef4444', 'Desconectado en xat'); }
             } catch (e) {
-                document.getElementById('status-dot').style.backgroundColor = "#9e9e9e";
+                console.warn('No se pudo leer el estado online:', e);
+                poner('#9e9e9e', 'Estado no disponible');
             }
         }
         setInterval(updateStatus, 60000);
@@ -276,6 +393,7 @@
             <img src="https://xatimg.com/image/ZTcJpN5lK3BX.gif">
             <div id="status-dot" title="Verificando estado..."></div>
         </div>
+        <div id="status-text" class="status-text">Verificando estado...</div>
         <button class="btn-entrar" onclick="entrarGaleria()">Entrar</button>
         <button class="btn-xat" onclick="toggleXatMenu()">Xat</button>
         <div id="xat-menu" class="xat-submenu">
@@ -292,6 +410,7 @@
     <div class="main-wrapper" id="mainWrapper">
         <div class="nav-container">
             <button class="nav-btn active" onclick="showTab('inicio')"><span>Inicio</span></button>
+            <button class="nav-btn" onclick="showTab('combos')"><span>COMBOS</span></button>
             <button class="nav-btn" onclick="showTab('gifs')"><span>GIFS</span></button>
             <button class="nav-btn" onclick="showTab('pcback-gif')"><span>PCBACK GIFS</span></button>
             <button class="nav-btn" onclick="showTab('pstyle-gif')"><span>PSTYLE GIFS</span></button>
@@ -308,10 +427,26 @@
             
             <div id="inicio" class="section active">
                 <div class="info-cards">
-                    <div class="info-card"><h3>Sobre mí</h3><p>TEXTO AQUI</p></div>
+                    <div class="info-card"><h3>Sobre mí</h3><p>Soy Alexa , amante de la naturaleza , los animales , la musica y el diseño grafico.</p></div>
                     <div class="info-card"><h3>Consejos</h3><p>TEXTO AQUI</p></div>
+                    <div class="info-card"><h3>My Married</h3>
+                        <div class="dato-fila"><b>Nombre:</b><span id="married-nombre">L4UR</span></div>
+                        <div class="dato-fila"><b>ID:</b><span id="married-id">7777</span></div>
+                        <div class="dato-fila"><b>Xat:</b><a class="dato-link" href="https://xat.me/Boss" target="_blank" rel="noopener">xat.me/Boss</a></div>
+                        <div class="mensaje-amor"><span class="corazon">&#10084;</span><span class="mensaje-texto">I love you my life</span><span class="corazon">&#10084;</span></div></div>
+                    <div class="info-card"><h3>La vida</h3><p>TEXTO AQUI</p></div>
+                    <div class="info-card full-width"><h3>Horoscopo Leo</h3>
+                        <ul class="lista-horoscopo">
+                            <li>🖤 2027: mi fuego renace desde las sombras. Júpiter y un eclipse solar en Leo marcan mi gran despertar. ♌🌑</li>
+                            <li>🕯️ Nuevo ciclo, misma corona. 2027 llega para que Leo brille incluso en la oscuridad más profunda. 🖤🦁</li>
+                            <li>🌑 Lo que muere deja espacio a lo eterno. 2027 trae renacimiento, poder personal y luz propia para Leo. ♌✨</li>
+                            <li>🔥 2027 en clave Leo: eclipses, magia y el valor de reclamar mi trono sin pedir permiso. 🖤🥀</li>
+                        </ul></div>
                     <div class="info-card full-width"><h3>Sell ID</h3><p id="ids-venda">TEXTO AQUI</p></div>
                 </div>
+            </div>
+
+            <div id="combos" class="section">
             </div>
 
             <div id="gifs" class="section"></div>
@@ -567,6 +702,45 @@
                     target.innerHTML += html + `</div>`;
                 }
             });
+
+            // Copia el contenido de PCBACK GIFS dentro de COMBOS
+            const combosSec = document.getElementById('combos');
+            const origen = document.getElementById('pcback-gif');
+            if (combosSec && origen) {
+                let copia = document.getElementById('combos-pcback');
+                if (!copia) { copia = document.createElement('div'); copia.id = 'combos-pcback'; combosSec.appendChild(copia); }
+                copia.innerHTML = origen.innerHTML;
+                const letrero = copia.querySelector('.texto-animado');
+                if (letrero) letrero.textContent = '✧ COMBOS - 1.200 XAT ✧';
+
+                // ENLACES DE LOS COMBOS, casilla por casilla (en orden): 1 a 12, luego 1_1, 2_1 y 3_1
+                const combosLinks = [
+                    'https://i.ibb.co/7JZr3TbK/1.gif', // 1
+                    '', // 2
+                    '', // 3
+                    '', // 4
+                    '', // 5
+                    '', // 6
+                    '', // 7
+                    '', // 8
+                    '', // 9
+                    '', // 10
+                    '', // 11
+                    '', // 12
+                    '', // 13 (1_1)
+                    '', // 14 (2_1)
+                    ''  // 15 (3_1)
+                ];
+                copia.querySelectorAll('.card').forEach((card, i) => {
+                    const etiqueta = card.querySelector('.label');
+                    if (etiqueta) etiqueta.textContent = 'COMBO - ' + (i + 1);
+                    const link = combosLinks[i];
+                    if (link) {
+                        card.querySelector('img').src = link;
+                        card.setAttribute('onclick', "openZoom('" + link + "')");
+                    }
+                });
+            }
         }
         window.onload = render;
     </script>
