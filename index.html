@@ -418,8 +418,36 @@
             border: 8px solid; border-image: conic-gradient(from 45deg, #ff7a7a, #8f0012, #ff7a7a, #4a0008, #ff7a7a) 1;
             box-shadow: 0 0 0 2px #000, inset 0 0 14px #000, 0 0 30px rgba(255, 20, 40, 0.7);
         }
-        .marco-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 8px rgba(255, 20, 40, 0.35)); }
-        #intro-screen { background-color: #050000; }
+        /* El marco se adapta al tamaño del GIF: rectangular y completo */
+        .marco-gotico .moldura-flutuante { width: min(520px, calc(100vw - 90px)); height: auto; min-height: 180px; display: block; }
+        .moldura-flutuante .capa-extra { position: static; width: 100%; height: auto; display: block; object-fit: contain; }
+        .mg-pieza { position: absolute; z-index: 3; pointer-events: none; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 6px rgba(255, 20, 40, 0.3)); }
+        .mg-esq { width: 96px; height: 96px; }
+        .mg-tl { left: 0; top: 16px; }
+        .mg-tr { right: 0; top: 16px; transform: scaleX(-1); }
+        .mg-bl { left: 0; bottom: 16px; transform: scaleY(-1); }
+        .mg-br { right: 0; bottom: 16px; transform: scale(-1, -1); }
+        .mg-arco { width: 108px; height: 42px; left: 50%; margin-left: -54px; }
+        .mg-top { top: 0; }
+        .mg-bot { bottom: 0; }
+        .mg-pico-s { width: 26px; height: 40px; top: 50%; margin-top: -20px; }
+        .mg-izq { left: 0; }
+        .mg-der { right: 0; transform: scaleX(-1); }
+        .mg-linea { position: absolute; z-index: 2; pointer-events: none; box-shadow: 0 0 0 1.3px #1a0003; }
+        .mg-lh { left: 96px; right: 96px; height: 2.4px; background: linear-gradient(180deg, #ffb0b0, #d4121e 40%, #6e000b 60%, #c20f1b); }
+        .mg-lv { top: 112px; bottom: 112px; width: 2.4px; background: linear-gradient(90deg, #ffb0b0, #d4121e 40%, #6e000b 60%, #c20f1b); }
+        .mg-lt { top: 22.8px; }
+        .mg-lb { bottom: 22.8px; }
+        .mg-ll { left: 4.8px; }
+        .mg-lr { right: 4.8px; }
+        /* Fondo de la pantalla de entrada: oscuro, sin GIF */
+        #intro-screen {
+            background-color: #050000;
+            background-image: radial-gradient(ellipse at 50% 45%, #2a0610 0%, #0a0002 65%, #000 100%);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
         @media (max-height: 720px) { .marco-gotico { zoom: 0.82; } }
         @media (prefers-reduced-motion: reduce) { .marco-gotico { animation: none; } }
 
@@ -440,7 +468,7 @@
         .pin-btn-sec { background: linear-gradient(180deg, #4a4a4a 0%, #1d1d1d 48%, #070707 52%, #222 100%); border-color: #9b0014; }
 
         /* IMAGEN EXTRA DENTRO DEL CUADRO FLOTANTE */
-        .moldura-flutuante .capa-extra { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; z-index: 2; }
+
 
         /* ===== REPRODUCTOR GÓTICO ===== */
         .reproductor-gotico {
@@ -567,12 +595,15 @@
                 <img class="capa-extra" src="https://xatimg.com/image/DZTaWGHdW2Kw.gif" alt="">
                 <div id="status-dot" title="Verificando estado..."></div>
             </div>
-            <svg class='marco-svg' viewBox='0 0 324 360' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'>
+            <svg width='0' height='0' style='position:absolute' aria-hidden='true'>
                 <defs>
                     <linearGradient id='mg-metal' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ffb0b0'/><stop offset='.35' stop-color='#d4121e'/><stop offset='.55' stop-color='#6e000b'/><stop offset='1' stop-color='#c20f1b'/></linearGradient>
                     <linearGradient id='mg-dark' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#c0101c'/><stop offset='.5' stop-color='#5a0009'/><stop offset='1' stop-color='#1a0003'/></linearGradient>
                     <radialGradient id='mg-ball' cx='.35' cy='.3' r='.85'><stop offset='0' stop-color='#ffd0d0'/><stop offset='.4' stop-color='#d4121e'/><stop offset='1' stop-color='#3a0006'/></radialGradient>
-                    <g id='mg-esq'>
+                    <g id='mg-esquina'>
+                        <path d='M6 112 V48 L30 24 H96' fill='none' stroke='#1a0003' stroke-width='5'/>
+                        <path d='M6 112 V48 L30 24 H96' fill='none' stroke='url(#mg-metal)' stroke-width='2.4'/>
+                        <path d='M11 112 V51 L33 29 H96' fill='none' stroke='#ff7a7a' stroke-width='.8' opacity='.55'/>
                         <path d='M22 86 C22 58 34 46 64 40' fill='none' stroke='#1a0003' stroke-width='8.5' stroke-linecap='round'/>
                         <path d='M22 86 C22 58 34 46 64 40' fill='none' stroke='url(#mg-metal)' stroke-width='5' stroke-linecap='round'/>
                         <path d='M22 66 C34 62 42 54 46 40' fill='none' stroke='#1a0003' stroke-width='3' stroke-linecap='round'/>
@@ -581,30 +612,37 @@
                         <circle cx='68' cy='40' r='4.6' fill='url(#mg-ball)' stroke='#1a0003' stroke-width='1.2'/>
                         <rect x='14' y='32' width='16' height='16' transform='rotate(45 22 40)' fill='url(#mg-ball)' stroke='#1a0003' stroke-width='1.4'/>
                     </g>
+                    <g id='mg-arco-sup'>
+                        <path d='M114 40 C114 22 138 14 162 3 C186 14 210 22 210 40 Z' fill='url(#mg-dark)' stroke='#1a0003' stroke-width='1.8' stroke-linejoin='round'/>
+                        <path d='M124 40 C124 28 144 21 162 12 C180 21 200 28 200 40' fill='none' stroke='#ff9a9a' stroke-width='1.2' opacity='.75'/>
+                        <rect x='160.2' y='16' width='3.6' height='17' rx='1' fill='#fff' stroke='#1a0003' stroke-width='.8'/>
+                        <rect x='154' y='21' width='16' height='3.6' rx='1' fill='#fff' stroke='#1a0003' stroke-width='.8'/>
+                    </g>
+                    <g id='mg-arco-inf'>
+                        <path d='M114 320 C114 338 138 346 162 357 C186 346 210 338 210 320 Z' fill='url(#mg-dark)' stroke='#1a0003' stroke-width='1.8' stroke-linejoin='round'/>
+                        <path d='M124 320 C124 332 144 339 162 348 C180 339 200 332 200 320' fill='none' stroke='#ff9a9a' stroke-width='1.2' opacity='.75'/>
+                        <rect x='160.2' y='327' width='3.6' height='17' rx='1' fill='#fff' stroke='#1a0003' stroke-width='.8'/>
+                        <rect x='154' y='332' width='16' height='3.6' rx='1' fill='#fff' stroke='#1a0003' stroke-width='.8'/>
+                    </g>
                     <g id='mg-pico'>
                         <path d='M22 164 L2 180 L22 196 Z' fill='url(#mg-dark)' stroke='#1a0003' stroke-width='1.4' stroke-linejoin='round'/>
                         <path d='M22 172 L10 180 L22 188' fill='none' stroke='#ff9a9a' stroke-width='1' opacity='.7'/>
                         <circle cx='22' cy='180' r='4' fill='url(#mg-ball)' stroke='#1a0003' stroke-width='1'/>
                     </g>
                 </defs>
-                <path d='M30 24 H294 L318 48 V312 L294 336 H30 L6 312 V48 Z' fill='none' stroke='#1a0003' stroke-width='5'/>
-                <path d='M30 24 H294 L318 48 V312 L294 336 H30 L6 312 V48 Z' fill='none' stroke='url(#mg-metal)' stroke-width='2.4'/>
-                <path d='M33 29 H291 L313 51 V309 L291 331 H33 L11 309 V51 Z' fill='none' stroke='#ff7a7a' stroke-width='.8' opacity='.55'/>
-                <path d='M114 40 C114 22 138 14 162 3 C186 14 210 22 210 40 Z' fill='url(#mg-dark)' stroke='#1a0003' stroke-width='1.8' stroke-linejoin='round'/>
-                <path d='M124 40 C124 28 144 21 162 12 C180 21 200 28 200 40' fill='none' stroke='#ff9a9a' stroke-width='1.2' opacity='.75'/>
-                <rect x='160.2' y='16' width='3.6' height='17' rx='1' fill='#fff' stroke='#1a0003' stroke-width='.8'/>
-                <rect x='154' y='21' width='16' height='3.6' rx='1' fill='#fff' stroke='#1a0003' stroke-width='.8'/>
-                <path d='M114 320 C114 338 138 346 162 357 C186 346 210 338 210 320 Z' fill='url(#mg-dark)' stroke='#1a0003' stroke-width='1.8' stroke-linejoin='round'/>
-                <path d='M124 320 C124 332 144 339 162 348 C180 339 200 332 200 320' fill='none' stroke='#ff9a9a' stroke-width='1.2' opacity='.75'/>
-                <rect x='160.2' y='327' width='3.6' height='17' rx='1' fill='#fff' stroke='#1a0003' stroke-width='.8'/>
-                <rect x='154' y='332' width='16' height='3.6' rx='1' fill='#fff' stroke='#1a0003' stroke-width='.8'/>
-                <use href='#mg-esq'/>
-                <use href='#mg-esq' transform='translate(324 0) scale(-1 1)'/>
-                <use href='#mg-esq' transform='translate(0 360) scale(1 -1)'/>
-                <use href='#mg-esq' transform='translate(324 360) scale(-1 -1)'/>
-                <use href='#mg-pico'/>
-                <use href='#mg-pico' transform='translate(324 0) scale(-1 1)'/>
             </svg>
+            <span class='mg-linea mg-lh mg-lt'></span>
+            <span class='mg-linea mg-lh mg-lb'></span>
+            <span class='mg-linea mg-lv mg-ll'></span>
+            <span class='mg-linea mg-lv mg-lr'></span>
+            <svg class='mg-pieza mg-esq mg-tl' viewBox='0 16 96 96' aria-hidden='true'><use href='#mg-esquina'/></svg>
+            <svg class='mg-pieza mg-esq mg-tr' viewBox='0 16 96 96' aria-hidden='true'><use href='#mg-esquina'/></svg>
+            <svg class='mg-pieza mg-esq mg-bl' viewBox='0 16 96 96' aria-hidden='true'><use href='#mg-esquina'/></svg>
+            <svg class='mg-pieza mg-esq mg-br' viewBox='0 16 96 96' aria-hidden='true'><use href='#mg-esquina'/></svg>
+            <svg class='mg-pieza mg-arco mg-top' viewBox='108 0 108 42' aria-hidden='true'><use href='#mg-arco-sup'/></svg>
+            <svg class='mg-pieza mg-arco mg-bot' viewBox='108 318 108 42' aria-hidden='true'><use href='#mg-arco-inf'/></svg>
+            <svg class='mg-pieza mg-pico-s mg-izq' viewBox='0 160 26 40' aria-hidden='true'><use href='#mg-pico'/></svg>
+            <svg class='mg-pieza mg-pico-s mg-der' viewBox='0 160 26 40' aria-hidden='true'><use href='#mg-pico'/></svg>
         </div>
         <div id="status-text" class="status-text">Verificando estado...</div>
         <button class="btn-entrar" onclick="abrirPin()">Entrar</button>
@@ -652,14 +690,14 @@
             
             <div id="inicio" class="section active">
                 <div class="info-cards">
-                    <div class="info-card"><h3>Sobre mí</h3><p>Soy Alexa , amante de la naturaleza , los animales , la musica y el diseño grafico.</p></div>
+                    <div class="info-card"><h3>Sobre mí</h3><p>Soy Alexa, amante de la naturaleza, los animales, la música y el diseño gráfico.</p></div>
                     <div class="info-card"><h3>Consejos</h3><p><span class="daga">⸸</span> No temas a la oscuridad; es el único lugar donde las almas honestas descansan. <span class="daga">⸸</span></p></div>
                     <div class="info-card"><h3>My Married</h3>
                         <div class="dato-fila"><b>Nombre:</b><span id="married-nombre">L4UR</span></div>
                         <div class="dato-fila"><b>ID:</b><span id="married-id">7777</span></div>
                         <div class="dato-fila"><b>Xat:</b><a class="dato-link" href="https://xat.me/Boss" target="_blank" rel="noopener">xat.me/Boss</a></div>
                         <div class="mensaje-amor"><span class="corazon">&#10084;</span><span class="mensaje-texto">I love you my life</span><span class="corazon">&#10084;</span></div></div>
-                    <div class="info-card"><h3>ENTRE DOS MUNDOS</h3><p><span class="daga">†</span>Ni del todo vivo, ni del todo ausente; habito en el suspiro que separa el último latido del silencio eterno.<span class="daga">†</span></p><p style="margin-top: 14px;">Camino sobre la delgada línea donde la luz se apaga y comienza la eternidad. En este espacio colecciono sombras, melodías fúnebres y pensamientos que solo cobran sentido cuando cae la noche.</p></div>
+                    <div class="info-card"><h3>ENTRE DOS MUNDOS</h3><p><span class="daga">†</span>Ni del todo viva, ni del todo ausente; habito en el suspiro que separa el último latido del silencio eterno.<span class="daga">†</span></p><p style="margin-top: 14px;">Camino sobre la delgada línea donde la luz se apaga y comienza la eternidad. En este espacio colecciono sombras, melodías fúnebres y pensamientos que solo cobran sentido cuando cae la noche.</p></div>
                     <div class="info-card full-width"><h3>Horoscopo Leo</h3>
                         <ul class="lista-horoscopo">
                             <li>🖤 2027: mi fuego renace desde las sombras. Júpiter y un eclipse solar en Leo marcan mi gran despertar. ♌🌑</li>
@@ -904,7 +942,7 @@
                 let h = `<div class="marquee-container"><div class="marquee-content"><span class="texto-animado">${sec.marquee}</span></div></div><div class="grid-gifs">`;
                 sec.ids.forEach((id, i) => { 
                     let link = id.includes('enlace') ? '#' : `https://i.imgur.com/${id}`;
-                    h += `<div class="card" onclick="openZoom('${link}')"><img src="${link}"><div class="label">${sec.prefix}${i+1}</div></div>`; 
+                    h += `<div class="card" onclick="openZoom('${link}')"><img src="${link}"><div class="label">${i+1}</div></div>`; 
                 });
                 h += `</div>`; gifSec.innerHTML += h;
             });
@@ -977,7 +1015,7 @@
                     c.urls.forEach((img, i) => {
                         let fullLink = img.includes('enlace') ? '#' : `https://i.imgur.com/${img}`;
                         html += `<div class="card" onclick="openZoom('${fullLink}')">
-                                 <img src="${fullLink}"><div class="label">${c.label} - ${i+1}</div></div>`;
+                                 <img src="${fullLink}"><div class="label">${i+1}</div></div>`;
                     });
                     // Usa += para adicionar o conteúdo abaixo do anterior se for o mesmo ID
                     target.innerHTML += html + `</div>`;
@@ -994,27 +1032,27 @@
                 const letrero = copia.querySelector('.texto-animado');
                 if (letrero) letrero.textContent = '✧ COMBOS - 1.200 XAT ✧';
 
-                // ENLACES DE LOS COMBOS, casilla por casilla (en orden): 1 a 12, luego 1_1, 2_1 y 3_1
+                // ENLACES DE LOS COMBOS, casilla por casilla (en orden): 1 a 15
                 const combosLinks = [
                     'https://i.ibb.co/7JZr3TbK/1.gif', // 1
-                    '', // 2
-                    '', // 3
-                    '', // 4
-                    '', // 5
-                    '', // 6
-                    '', // 7
-                    '', // 8
-                    '', // 9
-                    '', // 10
-                    '', // 11
-                    '', // 12
-                    '', // 13 (1_1)
-                    '', // 14 (2_1)
-                    ''  // 15 (3_1)
+                    'https://i.ibb.co/svwXGXxg/2.gif', // 2
+                    'https://i.ibb.co/60jJbvB1/3.gif', // 3
+                    'https://i.ibb.co/vvgzpqVS/4.gif', // 4
+                    'https://i.ibb.co/VYsqTZyw/5.gif', // 5
+                    'https://i.ibb.co/q3c0yMQN/6.gif', // 6
+                    'https://i.ibb.co/jkhvdS83/7.gif', // 7
+                    'https://i.ibb.co/pjzwWDyD/8.gif', // 8
+                    'https://i.ibb.co/xq427wHZ/9.gif', // 9
+                    'https://i.ibb.co/jPz61c22/10.gif', // 10
+                    'https://i.ibb.co/Rx2cfwq/11.gif', // 11
+                    'https://i.ibb.co/ymfnTP39/12.gif', // 12
+                    'https://i.ibb.co/2728gz2W/13.gif', // 13
+                    'https://i.ibb.co/vvPMzQSp/14.gif', // 14
+                    'https://i.ibb.co/7xFjVqhk/15.gif' // 15
                 ];
                 copia.querySelectorAll('.card').forEach((card, i) => {
                     const etiqueta = card.querySelector('.label');
-                    if (etiqueta) etiqueta.textContent = 'COMBO - ' + (i + 1);
+                    if (etiqueta) etiqueta.textContent = (i + 1);
                     const link = combosLinks[i];
                     if (link) {
                         card.querySelector('img').src = link;
