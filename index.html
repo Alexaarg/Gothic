@@ -523,6 +523,28 @@
         /* Símbolo de daga en los textos */
         .daga { color: #ff3b3b; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Noto Sans Symbols', 'DejaVu Sans', 'Apple Symbols', serif; font-weight: bold; text-shadow: 0 0 8px rgba(255, 30, 50, 0.7); }
 
+        /* ===== PROTECCIÓN DE LOS DISEÑOS ===== */
+        .card img, .modal-content { pointer-events: none; -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+        .marca-agua, .modal::after {
+            position: absolute; inset: 0; z-index: 4; pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='120'%3E%3Ctext x='85' y='64' text-anchor='middle' font-family='Georgia,serif' font-size='16' font-weight='bold' fill='rgba(255,255,255,0.34)' stroke='rgba(0,0,0,0.4)' stroke-width='0.7' transform='rotate(-28 85 60)'%3E%C2%A9 GOTHIC%3C/text%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
+        .modal::after { content: ""; z-index: 5; }
+        html.protegido .card img, html.protegido .modal-content { filter: blur(28px) brightness(0.4); }
+        html.protegido .marca-agua { background-color: rgba(0, 0, 0, 0.85); }
+        @media print { .card, .modal { display: none !important; } }
+
+        /* Casillas fijas: sin zoom ni movimiento al pasar el ratón (se mantiene el brillo del borde) */
+        .card, .card:hover { transform: none !important; }
+
+        /* LETREROS FIJOS: sin desplazamiento hacia la izquierda, centrados */
+        .marquee-container { justify-content: center; }
+        .marquee-content { position: static; transform: none; animation: none; will-change: auto; max-width: 100%; text-align: center; white-space: normal; }
+        .texto-animado { animation: none; }
+        .track-marquee { justify-content: center; }
+        .track-name { position: static; transform: none; animation: none; will-change: auto; max-width: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
         /* Tarjetas: títulos más marcados */
         .info-card h3 { font-size: 1.15rem; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid rgba(224, 16, 32, 0.45); }
 
@@ -790,8 +812,11 @@
             return 4294967296 * (2097151 & h2) + (h1 >>> 0);
         };
         let intentosPin = 0, bloqueadoHasta = 0;
+        // Interruptor del PIN: false = Entrar pasa directo; true = vuelve a pedir el PIN
+        const PIN_ACTIVO = false;
 
         function abrirPin() {
+            if (!PIN_ACTIVO) { entrarGaleria(); return; }
             document.getElementById('pin-modal').classList.add('abierto');
             document.getElementById('pin-input').value = '';
             document.getElementById('pin-error').textContent = '';
@@ -871,7 +896,7 @@
             
             const gifSec = document.getElementById('gifs');
             const dataGifs = [
-    { marquee: "✧ GIFS -NEW STYLE- 450 XATS ✧", prefix: "Nombre - ", 
+    { marquee: "✧ -GIRLS- 450 XATS ✧", prefix: "Nombre - ", 
         ids: [
              "https://i.postimg.cc/vZM6dxK4/New-S-1.gif", "", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
@@ -879,56 +904,56 @@
             "enlace aqui", "enlace aqui", "enlace aqui", "enlace aqui",
         ] 
     },
-    { marquee: "✧GIFS -GIRLS- 450 XATS ✧", prefix: "X - ", 
+    { marquee: "✧ -BOYS- 450 XATS ✧", prefix: "X - ", 
         ids: [
              "6WKIvGb", "LEcSpiQ", "JSfkrLw", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
         ] 
     },
-    { marquee: "✧ GIFS -BOYS- 450 XATS ✧", prefix: "X - ", 
+    { marquee: "✧ -LOVERS- 450 XATS ✧", prefix: "X - ", 
         ids: [
              "NnEIlrv", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
         ] 
     },
-    { marquee: "✧ GIFS -DJ- 450 XATS ✧", prefix: "X - ", 
+    { marquee: "✧ -DJ- 450 XATS ✧", prefix: "X - ", 
         ids: [
             "NnEIlrv", "NnEIlrv", "NnEIlrv", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
         ] 
     },
-    { marquee: "✧ GIFS -LOVERS- 450 XATS ✧", prefix: "Love - ", 
+    { marquee: "✧ -HALLOWEEN- 450 XATS ✧", prefix: "Love - ", 
         ids: [
             "NnEIlrv", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
         ] 
     },
-    { marquee: "✧ GIFS -CHRISTMAS 450 XATS ✧", prefix: "DJ - ", 
+    { marquee: "✧ -CHRISTMAS- 450 XATS ✧", prefix: "DJ - ", 
         ids: [
             "NnEIlrv", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
         ] 
     },
-    { marquee: "✧ GIFS -HALLOWEEN- 450 XATS ✧", prefix: "Hallo - ", 
+    { marquee: "✧ -X- 450 XATS ✧", prefix: "Hallo - ", 
         ids: [
             "NnEIlrv", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
         ] 
     },
-    { marquee: "✧ CHRISTMAS 450 XATS ✧", prefix: "Xmas - ", 
+    { marquee: "✧ -X- 450 XATS ✧", prefix: "Xmas - ", 
         ids: [
             "NnEIlrv", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
         ] 
     },
-    { marquee: "✧ GIFS -MIXED- 450 XATS ✧", prefix: "Parpadeo - ", 
+    { marquee: "✧ -X- 450 XATS ✧", prefix: "Parpadeo - ", 
         ids: [
             "NnEIlrv", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
             "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",  "enlace aquí", "enlace aquí", "enlace aquí", "enlace aquí",
@@ -991,14 +1016,14 @@
                 // AQUI FOI AJUSTADO PARA USAR += E NÃO SOBREPOR
                 { id: 'firma', marquee: "✧ FIRMAS - 1000 XATS ✧", label: "Firma", 
                     urls: [
-                        'Gg6BQLq.gif', 'RnnL1Lj.gif', 'hmLShpr.gif', '89wykGp.gif', 'zNGSGt0.gif', 'jCftsXA.gif', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí',
+                        'fs318Hc.gif', 'Bknw7Cy.gif', 'Pj4BEIA.gif', 'XIFnL45.gif', 'YsLGLFt.gif', 'hwfZNZb.gif', 'bhNSi3r.gif', 'A7il5O6.gif', 'WVd5oBJ.gif', 'enlace aquí',
                         'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí',
                         'enlace aqui', 
                     ] 
                   },
                 { id: 'firma', marquee: "✧ LOGOS - 500 XATS ✧", label: "Logo", 
                     urls: [
-                        'hqxUYUr.png', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí',
+                        'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí',
                         'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí', 'enlace aquí',
                         'enlace aqui', 
                     ]
@@ -1034,21 +1059,21 @@
 
                 // ENLACES DE LOS COMBOS, casilla por casilla (en orden): 1 a 15
                 const combosLinks = [
-                    'https://i.ibb.co/7JZr3TbK/1.gif', // 1
-                    'https://i.ibb.co/svwXGXxg/2.gif', // 2
-                    'https://i.ibb.co/60jJbvB1/3.gif', // 3
-                    'https://i.ibb.co/vvgzpqVS/4.gif', // 4
-                    'https://i.ibb.co/VYsqTZyw/5.gif', // 5
-                    'https://i.ibb.co/q3c0yMQN/6.gif', // 6
-                    'https://i.ibb.co/jkhvdS83/7.gif', // 7
-                    'https://i.ibb.co/pjzwWDyD/8.gif', // 8
-                    'https://i.ibb.co/xq427wHZ/9.gif', // 9
-                    'https://i.ibb.co/jPz61c22/10.gif', // 10
-                    'https://i.ibb.co/Rx2cfwq/11.gif', // 11
-                    'https://i.ibb.co/ymfnTP39/12.gif', // 12
-                    'https://i.ibb.co/2728gz2W/13.gif', // 13
-                    'https://i.ibb.co/vvPMzQSp/14.gif', // 14
-                    'https://i.ibb.co/7xFjVqhk/15.gif' // 15
+                    'https://i.imgur.com/YKm2Zic.gif', // 1
+                    'https://i.imgur.com/x8p4Mwp.gif', // 2
+                    'https://i.imgur.com/WKWVCPo.gif', // 3
+                    'https://i.imgur.com/lXCb1eH.gif', // 4
+                    'https://i.imgur.com/D2rcBpt.gif', // 5
+                    'https://i.imgur.com/msSiEf1.gif', // 6
+                    'https://i.imgur.com/W3KBwjU.gif', // 7
+                    'https://i.imgur.com/82DFKga.gif', // 8
+                    'https://i.imgur.com/m2xO7cZ.gif', // 9
+                    'https://i.imgur.com/rR2DZYm.gif', // 10
+                    'https://i.imgur.com/VF8Bbku.gif', // 11
+                    'https://i.imgur.com/rIqT8Fq.gif', // 12
+                    'https://i.imgur.com/WbYxLjZ.gif', // 13
+                    'https://i.imgur.com/9xFfonz.gif', // 14
+                    'https://i.imgur.com/CMZ5n3I.gif' // 15
                 ];
                 copia.querySelectorAll('.card').forEach((card, i) => {
                     const etiqueta = card.querySelector('.label');
@@ -1062,16 +1087,106 @@
             }
 
             // Repite 3 veces más el contenido de PCBACK GIFS, PSTYLE GIFS, PCBACK ESTÁTICO y PSTYLE ESTÁTICO (se hace después de copiar PCBACK a COMBOS, así COMBOS no cambia)
+            // Imágenes de cada bloque, en orden desde la casilla 1 (los bloques son: GIRLS, BOYS, LOVERS, DJ, HALLOWEEN, CHRISTMAS, X, X, X)
+            const imagenesBloques = {
+                'pcback-gif': [
+                    ['ZKlE2eR.gif', 'tEAffzC.gif', 'etDX760.gif'], // -GIRLS-
+                    ['zPEfLMX.gif', '5zUfVoh.gif', 'arApd7v.gif', 'jVjJsTI.gif', 'ur3ox6n.gif', 'lOWcghe.gif', 'WdpOpyK.gif', 'Lld5rpA.gif', 'UAPrQi9.gif', 'qIfifeI.gif', 'voaXNe1.gif', 'QXU9D6Z.gif', 'xoB2kyo.gif'], // -BOYS-
+                    ['ChrJAwL.gif', 'tB09UU4.gif', 'wUOgGkn.gif', 'Dkpb0dB.gif', '', 'm0xiyeQ.gif'], // -LOVERS- (la casilla 5 queda vacía)
+                    [], // -DJ- (sin imágenes: se vacían sus casillas)
+                    ['dCv82ot.gif', 'glcB1Sy.gif', 'ZVrYLDO.gif', 'QzzBZsT.gif', 'AW2fByG.gif', 'nKty1iz.gif', 'opP458n.gif', '7a5uE8q.gif', '5042237.gif'], // -HALLOWEEN-
+                    ['DFcc90Z.gif', 'Mo7niYu.gif'] // -CHRISTMAS-
+                ],
+                'pcback-est': [
+                    ['PCbI1KV.jpeg', '25dY6xf.jpeg', 'PEUg1Ay.jpeg', 'GTgaYPi.jpeg', '34H0bNo.jpeg', 'bYyf01S.jpeg', 'FecIZEm.jpeg'], // -GIRLS-
+                    ['jR7l6wk.jpeg', '7ftczCg.jpeg'], // -BOYS-
+                    ['oTXH3n1.png'], // -LOVERS-
+                    ['Khf3mDZ.jpeg', '47j05wV.jpeg'], // -DJ-
+                    ['eogiSvp.jpeg', 'uhHCVKZ.jpeg'] // -HALLOWEEN-
+                ]
+            };
             ['pcback-gif', 'pstyle-gif', 'pcback-est', 'pstyle-est'].forEach(idSeccion => {
                 const seccion = document.getElementById(idSeccion);
                 if (seccion && !seccion.dataset.repetido) {
                     const base = seccion.innerHTML;
-                    seccion.innerHTML = base + base + base + base;
+                    seccion.innerHTML = base.repeat(9);
                     seccion.dataset.repetido = '1';
+                    // Nombres de los letreros de cada bloque, en orden (igual que en la pestaña GIFS); los que sobren llevan -X-
+                    const nombresBloques = ['-GIRLS-', '-BOYS-', '-LOVERS-', '-DJ-', '-HALLOWEEN-', '-CHRISTMAS-'];
+                    seccion.querySelectorAll('.texto-animado').forEach((t, k) => {
+                        const precio = (t.textContent.match(/(\d+)\s*XATS/) || [])[1] || '';
+                        t.textContent = '✧ ' + (nombresBloques[k] || '-X-') + ' ' + precio + ' XATS ✧';
+                    });
+                    // Pone las imágenes de cada bloque en sus casillas, en orden
+                    const listas = imagenesBloques[idSeccion];
+                    if (listas) {
+                        const cartas = seccion.querySelectorAll('.card');
+                        const porBloque = cartas.length / 9;
+                        // Los bloques sin lista de imágenes quedan con todas sus casillas vacías
+                        for (let b = listas.length; b < 9; b++) {
+                            for (let i = 0; i < porBloque; i++) {
+                                const sinImagen = cartas[b * porBloque + i];
+                                if (sinImagen) { sinImagen.querySelector('img').src = '#'; sinImagen.setAttribute('onclick', "openZoom('#')"); }
+                            }
+                        }
+                        listas.forEach((nombres, b) => {
+                            if (nombres.length === 0) {
+                                for (let i = 0; i < porBloque; i++) {
+                                    const vacia = cartas[b * porBloque + i];
+                                    if (vacia) { vacia.querySelector('img').src = '#'; vacia.setAttribute('onclick', "openZoom('#')"); }
+                                }
+                            }
+                            nombres.forEach((nombre, i) => {
+                                const carta = cartas[b * porBloque + i];
+                                if (!carta) return;
+                                const url = nombre ? 'https://i.imgur.com/' + nombre : '#';
+                                carta.querySelector('img').src = url;
+                                carta.setAttribute('onclick', "openZoom('" + url + "')");
+                            });
+                        });
+                    }
                 }
             });
+            aplicarMarcaAgua();
         }
         window.onload = render;
+
+        // ===== PROTECCIÓN DE LOS DISEÑOS =====
+        // Marca de agua sobre cada casilla (viaja con cualquier captura)
+        function aplicarMarcaAgua() {
+            document.querySelectorAll('.card').forEach(c => {
+                if (c.dataset.wm) return;
+                c.dataset.wm = '1';
+                const w = document.createElement('span');
+                w.className = 'marca-agua';
+                c.appendChild(w);
+            });
+        }
+        // La protección solo actúa cuando hay casillas a la vista (o una casilla ampliada)
+        function hayCasillas() {
+            return !!document.querySelector('.section.active .card') || document.getElementById('modalZoom').style.display === 'flex';
+        }
+        // Tecla Imprimir Pantalla: vacía el portapapeles y oculta las imágenes de las casillas un momento
+        function ocultarContenido(ms) {
+            document.documentElement.classList.add('protegido');
+            setTimeout(() => document.documentElement.classList.remove('protegido'), ms);
+        }
+        document.addEventListener('keyup', function(e) {
+            if ((e.key === 'PrintScreen' || e.keyCode === 44) && hayCasillas()) {
+                try { navigator.clipboard.writeText('Contenido protegido © GOTHIC'); } catch (err) {}
+                showAlert(); ocultarContenido(1500);
+            }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && (e.key === 'p' || e.key === 'P') && hayCasillas()) { e.preventDefault(); showAlert(); }
+        });
+        // Al cambiar de pestaña o minimizar, las imágenes de las casillas se ocultan
+        document.addEventListener('visibilitychange', function() {
+            document.documentElement.classList.toggle('protegido', document.hidden && hayCasillas());
+        });
+        document.addEventListener('dragstart', function(e) {
+            if (e.target.closest && e.target.closest('.card, .modal')) e.preventDefault();
+        });
     </script>
 </body>
 </html>
